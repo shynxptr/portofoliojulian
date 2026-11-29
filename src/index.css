@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #F4F5F8;
+    --paper-alt: #E9ECF2;
+    --ink: #0B0C10;
+    --cobalt: #001EFF;
+    --cobalt-deep: #0012A8;
+    --periwinkle: #7C8BFF;
+    --muted: #5C6275;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-jp {
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Architectural paper grid */
+.bg-archival-grid {
+  background-color: #F4F5F8;
+  background-image:
+    linear-gradient(to right, rgba(0, 30, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 30, 255, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Halftone dot pattern */
+.bg-halftone-cobalt {
+  background-image: radial-gradient(rgba(0, 30, 255, 0.22) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Checkerboard strips (Reference 2 & 4) */
+.checker-cobalt {
+  background-image: conic-gradient(#001EFF 90deg,
+      #F4F5F8 90deg 180deg,
+      #001EFF 180deg 270deg,
+      #F4F5F8 270deg);
+  background-size: 16px 16px;
+}
+
+.checker-dark-cobalt {
+  background-image: conic-gradient(#001EFF 90deg,
+      #0B0C10 90deg 180deg,
+      #001EFF 180deg 270deg,
+      #0B0C10 270deg);
+  background-size: 18px 18px;
+}
+
+.checker-mini {
+  background-image: conic-gradient(#001EFF 90deg,
+      transparent 90deg 180deg,
+      #001EFF 180deg 270deg,
+      transparent 270deg);
+  background-size: 8px 8px;
+}
+
+/* Diagonal slash hatch */
+.bg-slash-cobalt {
+  background-image: repeating-linear-gradient(-55deg,
+      #001EFF,
+      #001EFF 2px,
+      transparent 2px,
+      transparent 9px);
+}
+
+/* Stroke outline text (Reference 3 "BECOME") */
+.text-stroke-ink {
+  -webkit-text-stroke: 1.5px #0B0C10;
+  color: transparent;
+}
+
+.text-stroke-cobalt {
+  -webkit-text-stroke: 1.5px #001EFF;
+  color: transparent;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px #FFFFFF;
+  color: transparent;
+}
+
+/* Subtle animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes float-y {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 38s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 28s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 34s linear infinite;
+}
+
+.animate-float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+/* Blueprint construction grid overlay when toggled ON */
+.blueprint-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-image:
+    linear-gradient(to right, rgba(0, 30, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 30, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 30, 255, 0.28) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 240px 240px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E9ECF2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #001EFF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0B0C10;
+}
